@@ -59,6 +59,7 @@ export class HashMap {
     clear() {
         this.buckets = [];
         this.size = 0;
+        this.capacity = 16;
     }
     keys() {
         let keys = [];
