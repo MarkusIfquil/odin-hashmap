@@ -1,4 +1,5 @@
-class HashMap {
+import { Node, LinkedList } from "./linked-list.js";
+export class HashMap {
     constructor() {
         this.buckets = [];
         this.load = 0.75;
@@ -7,41 +8,46 @@ class HashMap {
     }
     hash(key) {
         let hashCode = 0;
-
         const primeNumber = 31;
         for (let i = 0; i < key.length; i++) {
-            hashCode = primeNumber * hashCode + key.charCodeAt(i);
+            hashCode = primeNumber * (hashCode + key.charCodeAt(i));
             hashCode = hashCode % this.capacity;
         }
-
         return hashCode;
     }
     set(key, value) {
-        const hashedKey = hash(key);
-        let bucket = buckets[hashedKey];
+        const hashedKey = this.hash(key);
+        let bucket = this.buckets[hashedKey];
+        if (!bucket) {
+            bucket = new LinkedList();
+        }
         if (bucket.contains(key)) {
             bucket.set(key, value);
         } else {
-            bucket.append(Node(key, value));
+            bucket.append(new Node(key, value));
             this.size++;
             if (this.size / this.capacity >= this.load) {
                 this.capacity = this.capacity * 2;
             }
         }
+        this.buckets[hashedKey] = bucket;
     }
     get(key) {
-        const hashedKey = hash(key);
-        const bucket = buckets[hashedKey];
+        const hashedKey = this.hash(key);
+        const bucket = this.buckets[hashedKey];
+        if (!bucket) {
+            return null;
+        }
         return bucket.get(key);
     }
     has(key) {
-        const hashedKey = hash(key);
-        const bucket = buckets[hashedKey];
+        const hashedKey = this.hash(key);
+        const bucket = this.buckets[hashedKey];
         return bucket.contains(key);
     }
     remove(key) {
-        const hashedKey = hash(key);
-        const bucket = buckets[hashedKey];
+        const hashedKey = this.hash(key);
+        const bucket = this.buckets[hashedKey];
         bucket.remove(key);
         if (bucket.empty()) {
             this.size--;
@@ -55,28 +61,31 @@ class HashMap {
         this.size = 0;
     }
     keys() {
-        keys = [];
+        let keys = [];
         this.buckets.forEach((bucket) => {
             bucket.forEach((node) => {
                 keys.push(node.key);
             });
         });
+        return keys;
     }
     values() {
-        values = [];
+        let values = [];
         this.buckets.forEach((bucket) => {
             bucket.forEach((node) => {
                 values.push(node.value);
             });
         });
+        return values;
     }
     entries() {
-        entries = [];
+        let entries = [];
 
         this.buckets.forEach((bucket) => {
             bucket.forEach((node) => {
                 entries.push((node.key, node.value));
             });
         });
+        return entries;
     }
 }
