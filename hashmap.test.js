@@ -49,3 +49,33 @@ test("growth", () => {
     expect(m.get("apple")).toBe("red");
     expect(m.get("nothing")).toBe("bleh");
 });
+
+test("length method", () => {
+    let m = new HashMap();
+    expect(m.length()).toBe(0);
+    m.set("dog", 2);
+    expect(m.length()).toBe(1);
+    m.clear();
+    expect(m.length()).toBe(0);
+});
+
+test("keys method", () => {
+    let m = new HashMap();
+    expect(m.keys().length).toBe(0);
+    m.set("dog", 2);
+    expect(m.keys()).toStrictEqual(["dog"]);
+});
+
+test("values method", () => {
+    let m = new HashMap();
+    expect(m.values().length).toBe(0);
+    m.set("dog", 2);
+    expect(m.values()).toStrictEqual([2]);
+});
+
+test("entries method", () => {
+    let m = new HashMap();
+    expect(m.entries().length).toBe(0);
+    m.set("dog", 2);
+    expect(m.entries()).toStrictEqual([["dog", 2]]);
+});

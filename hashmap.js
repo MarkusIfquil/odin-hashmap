@@ -80,10 +80,9 @@ export class HashMap {
     }
     entries() {
         let entries = [];
-
         this.buckets.forEach((bucket) => {
             bucket.forEach((node) => {
-                entries.push((node.key, node.value));
+                entries.push([node.key, node.value]);
             });
         });
         return entries;

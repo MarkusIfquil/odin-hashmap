@@ -56,4 +56,11 @@ export class LinkedList {
             currentNode = currentNode.next;
         }
     }
+    forEach(callback) {
+        let currentNode = this.head;
+        while (currentNode) {
+            callback(currentNode);
+            currentNode = currentNode.next;
+        }
+    }
 }
