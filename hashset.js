@@ -22,7 +22,7 @@ export class HashSet {
             bucket = new LinkedList();
         }
         if (bucket.contains(key)) {
-            bucket.set(key, 0);
+            return;
         } else {
             bucket.append(new Node(key, 0));
             this.size++;
